@@ -102,6 +102,35 @@
     box-shadow: 0 0 0 3px var(--cream), 0 0 0 5px var(--teal-dark);
   }
 
+  /* Destaque suave para os eventos em evidência */
+  .link-card.featured {
+    position: relative;
+  }
+
+  .link-card.featured::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: 0 0 0 1.5px rgba(63, 124, 112, 0.55), 0 0 18px 2px rgba(63, 124, 112, 0.45),
+      0 0 36px 6px rgba(31, 92, 82, 0.22);
+    opacity: 0.45;
+    animation: featured-glow 3.2s ease-in-out infinite;
+  }
+
+  @keyframes featured-glow {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link-card.featured::before {
+      animation: none;
+      opacity: 0.75;
+    }
+  }
+
   .shadow-soft {
     box-shadow: 0 1px 2px rgba(38, 36, 31, 0.04), 0 8px 20px -8px rgba(38, 36, 31, 0.12),
       0 16px 32px -16px rgba(38, 36, 31, 0.08);
@@ -188,7 +217,7 @@
           href="https://imersao.prohubeducacao.com.br/"
           target="_blank"
           rel="noopener noreferrer"
-          class="link-card rise group flex items-center gap-4 rounded-2xl px-4 py-3.5 shadow-soft-lg"
+          class="link-card featured rise group flex items-center gap-4 rounded-2xl px-4 py-3.5 shadow-soft-lg"
           style="animation-delay: 0.33s; background: var(--ink)"
         >
           <span class="flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center" style="background: rgba(246,241,227,0.08)">
@@ -214,7 +243,7 @@
           href="https://orvalho.com/escola-orvalho/curso/27-de-jan-petrolina-pe/"
           target="_blank"
           rel="noopener noreferrer"
-          class="link-card rise group flex items-center gap-4 rounded-2xl px-4 py-3.5 shadow-soft-lg"
+          class="link-card featured rise group flex items-center gap-4 rounded-2xl px-4 py-3.5 shadow-soft-lg"
           style="animation-delay: 0.345s; background: var(--ink)"
         >
           <span class="flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center" style="background: rgba(246,241,227,0.08)">
